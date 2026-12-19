@@ -28,6 +28,7 @@ actor \nodoc\ Main is TestList
     test(_GenOneOfSafeTest)
     test(_GenWithExamplesTest)
     test(_GenWithExamplesEmptyTest)
+    test(_GenWithExamplesGuaranteeTest)
     test(_SeqOfTest)
     test(_SetOfTest)
     test(_SetOfMaxTest)

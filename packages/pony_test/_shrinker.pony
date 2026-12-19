@@ -225,19 +225,28 @@ class ref _LowerChoicesIter is Iterator[Array[_Choice val] val]
 
     match \exhaustive\ choice
     | let ic: _IntChoice =>
-      let mid = _lo + ((_hi - _lo) / 2)
-      let candidate =
-        _replace_choice(
-          _idx,
-          _IntChoice(mid, ic.min, ic.max, ic.shrink_towards))?
-      if mid == _lo then
-        _active = false
+      if ic.forced then
         _idx = _idx + 1
+        _active = false
         _pending_mid = None
+        _pending_mid_u = None
+        _pending_mid_f = None
+        _replace_choice(_idx - 1, _IntChoice(ic.value, ic.min, ic.max, ic.shrink_towards, true))?
       else
-        _pending_mid = mid
+        let mid = _lo + ((_hi - _lo) / 2)
+        let candidate =
+          _replace_choice(
+            _idx,
+            _IntChoice(mid, ic.min, ic.max, ic.shrink_towards, false))?
+        if mid == _lo then
+          _active = false
+          _idx = _idx + 1
+          _pending_mid = None
+        else
+          _pending_mid = mid
+        end
+        candidate
       end
-      candidate
     | let uc: _U128Choice =>
       let mid = _lo_u + ((_hi_u - _lo_u) / 2)
       let candidate =
@@ -289,10 +298,12 @@ class ref _LowerChoicesIter is Iterator[Array[_Choice val] val]
         let choices = _shrinker.current_choices()
         match choices(_idx)?
         | let ic: _IntChoice =>
-          if ic.value == mid then
-            _hi = mid
-          else
-            _lo = mid
+          if not ic.forced then
+            if ic.value == mid then
+              _hi = mid
+            else
+              _lo = mid
+            end
           end
         end
       end
@@ -335,7 +346,7 @@ class ref _LowerChoicesIter is Iterator[Array[_Choice val] val]
       while _idx < choices.size() do
         match \exhaustive\ choices(_idx)?
         | let ic: _IntChoice =>
-          if ic.value != ic.shrink_towards then
+          if (not ic.forced) and (ic.value != ic.shrink_towards) then
             _lo = ic.shrink_towards
             _hi = ic.value
             _active = true
@@ -418,10 +429,10 @@ class ref _RedistributeIter is Iterator[Array[_Choice val] val]
       while i < choices.size() do
         if i == (_idx - 1) then
           result.push(
-            _IntChoice(new1, ic1.min, ic1.max, ic1.shrink_towards))
+            _IntChoice(new1, ic1.min, ic1.max, ic1.shrink_towards, ic1.forced))
         elseif i == _idx then
           result.push(
-            _IntChoice(new2, ic2.min, ic2.max, ic2.shrink_towards))
+            _IntChoice(new2, ic2.min, ic2.max, ic2.shrink_towards, ic2.forced))
         else
           result.push(choices(i)?)
         end
@@ -474,15 +485,18 @@ class ref _RedistributeIter is Iterator[Array[_Choice val] val]
   fun _can_redistribute(c1: _Choice val, c2: _Choice val): Bool =>
     match (c1, c2)
     | (let ic1: _IntChoice, let ic2: _IntChoice) =>
-      try
-        let total = ic1.value +? ic2.value
-        let new1 =
-          ic1.shrink_towards.max(ic1.min).min(ic1.max)
-            .max(total -? ic2.max).min(total -? ic2.min)
-        let new2 = total -? new1
-        (new1 != ic1.value) or (new2 != ic2.value)
+      if ic1.forced or ic2.forced then false
       else
-        false
+        try
+          let total = ic1.value +? ic2.value
+          let new1 =
+            ic1.shrink_towards.max(ic1.min).min(ic1.max)
+              .max(total -? ic2.max).min(total -? ic2.min)
+          let new2 = total -? new1
+          (new1 != ic1.value) or (new2 != ic2.value)
+        else
+          false
+        end
       end
     | (let uc1: _U128Choice, let uc2: _U128Choice) =>
       try

@@ -94,12 +94,12 @@ class box Generator[T] is GenObj[T]
 
   fun with_examples(examples: ReadSeq[T]): Generator[box->T] =>
     """
-    Add example values that should be generated frequently.
+    Add example values that are guaranteed to be generated.
 
-    The returned generator yields values from `examples` with approximately
-    10% probability (1 in 10), and values from this generator otherwise.
-    This ensures the example values are regularly exercised during property
-    testing.
+    The returned generator yields each value from `examples` exactly once,
+    in order, before delegating to the original generator. This ensures
+    that the example values are always exercised during property testing,
+    regardless of the Randomness state.
 
     For value types (like `U8`, `I32`, `Bool`, etc.), `Generator[box->T]`
     is the same as `Generator[T]`. For reference types, it returns a
@@ -113,12 +113,22 @@ class box Generator[T] is GenObj[T]
     if examples.size() == 0 then
       this.map[box->T]({(t: T): box->T => t})
     else
-      let example_gen = Generators.one_of(examples)
-      let original_as_box = this.map[box->T]({(t: T): box->T => t})
-      Generators.frequency[box->T]([
-        (9, original_as_box)
-        (1, example_gen)
-      ])
+      Generator[box->T](
+        object is GenObj[box->T]
+          let _gen: GenObj[T] = this
+          let _examples: ReadSeq[T] = examples
+          let _num_examples: USize = examples.size()
+
+          fun generate(rnd: Randomness): box->T ? =>
+            // Use the example index counter to track which example to emit.
+            // Returns 0, 1, 2, ..., _num_examples-1, then _num_examples forever.
+            let example_idx = rnd.next_example_index(_num_examples)
+            if example_idx < _num_examples then
+              _examples(example_idx)?
+            else
+              _gen.generate(rnd)?
+            end
+        end)
     end
 
 type WeightedGenerator[T] is (USize, Generator[T] box)

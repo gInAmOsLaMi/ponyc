@@ -23,6 +23,8 @@ primitive _ChoiceSerializer
           .> append(c.max.string())
           .> append(" ")
           .> append(c.shrink_towards.string())
+          .> append(" ")
+          .> append(c.forced.string())
           .> append("\n")
       | let c: _U128Choice =>
         buf
@@ -84,12 +86,18 @@ primitive _ChoiceSerializer
       try
         let kind = parts(0)?
         if kind == "I" then
-          if parts.size() != 5 then return None end
+          if parts.size() != 6 then return None end
+          let forced =
+            if parts(5)? == "true" then true
+            elseif parts(5)? == "false" then false
+            else return None
+            end
           choices.push(_IntChoice(
             parts(1)?.i128()?,
             parts(2)?.i128()?,
             parts(3)?.i128()?,
-            parts(4)?.i128()?))
+            parts(4)?.i128()?,
+            forced))
         elseif kind == "U" then
           if parts.size() != 5 then return None end
           choices.push(_U128Choice(

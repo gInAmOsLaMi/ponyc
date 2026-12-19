@@ -3,21 +3,25 @@ class val _IntChoice is (Equatable[_IntChoice] & Stringable)
   let min: I128
   let max: I128
   let shrink_towards: I128
+  let forced: Bool
 
   new val create(
     value': I128,
     min': I128,
     max': I128,
-    shrink_towards': I128 = 0)
+    shrink_towards': I128 = 0,
+    forced': Bool = false)
   =>
     value = value'
     min = min'
     max = max'
     shrink_towards = shrink_towards'
+    forced = forced'
 
   fun eq(other: box->_IntChoice): Bool =>
     (value == other.value) and (min == other.min) and
       (max == other.max) and (shrink_towards == other.shrink_towards)
+      and (forced == other.forced)
 
   fun string(): String =>
     recover val
@@ -30,6 +34,7 @@ class val _IntChoice is (Equatable[_IntChoice] & Stringable)
         .> append(max.string())
         .> append(", towards=")
         .> append(shrink_towards.string())
+        .> append(if forced then ", forced" else "" end)
         .> append(")")
     end
 

@@ -28,6 +28,7 @@ class ref Randomness
   var _span_labels: Array[SpanLabel] ref = Array[SpanLabel]
   var _filter_discards: USize = 0
   var _filter_accepts: USize = 0
+  var _example_index: USize = 0
 
   new ref create(seed1: U64 = 42, seed2: U64 = 0) =>
     """
@@ -397,7 +398,7 @@ class ref Randomness
     | _ModeRecording =>
       let v = _raw_int(min, max)
       let towards = shrink_towards.max(min).min(max)
-      _choices.push(_IntChoice(v, min, max, towards))
+      _choices.push(_IntChoice(v, min, max, towards, false))
       v
     | _ModeReplaying =>
       if _replay_idx < _replay_seq.size() then
@@ -414,9 +415,51 @@ class ref Randomness
       _replay_exhausted_flag = true
       let v = _raw_int(min, max)
       let towards = shrink_towards.max(min).min(max)
-      _choices.push(_IntChoice(v, min, max, towards))
+      _choices.push(_IntChoice(v, min, max, towards, false))
       v
     end
+
+  fun ref forced_int(value: I128, min: I128, max: I128, shrink_towards: I128): I128 =>
+    """
+    Record a predetermined integer. This choice is excluded from
+    shrinking. Use when the outcome is fixed by the
+    generator's structure (e.g., guaranteed example values).
+    """
+    let towards = shrink_towards.max(min).min(max)
+    match \exhaustive\ _mode
+    | _ModePlain =>
+      value.max(min).min(max)
+    | _ModeRecording =>
+      _choices.push(_IntChoice(value.max(min).min(max), min, max, towards, true))
+      value.max(min).min(max)
+    | _ModeReplaying =>
+      if _replay_idx < _replay_seq.size() then
+        try
+          match _replay_seq(_replay_idx)?
+          | let ic: _IntChoice =>
+            _replay_idx = _replay_idx + 1
+            return ic.value.max(min).min(max)
+          end
+        else
+          _Unreachable()
+        end
+      end
+      _replay_exhausted_flag = true
+      _choices.push(_IntChoice(value.max(min).min(max), min, max, towards, true))
+      value.max(min).min(max)
+    end
+
+  fun ref next_example_index(num_examples: USize): USize =>
+    """
+    Return the next example index for a `with_examples` generator.
+    Returns 0, 1, 2, ..., num_examples-1, then num_examples forever.
+    This counter is per-Randomness instance and persists across generate() calls.
+    """
+    let idx = _example_index
+    if idx < num_examples then
+      _example_index = idx + 1
+    end
+    idx
 
   fun _float_in_range(real: F64, min: F64, max: F64): F64 =>
     let span = max - min

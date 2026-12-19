@@ -41,17 +41,18 @@ primitive _ChoiceMutator
     end
 
   fun _perturb_int(ic: _IntChoice, rnd: Randomness ref): _Choice val =>
+    if ic.forced then return ic end
     if ic.min == ic.max then return ic end
     let range = ic.max - ic.min
     let delta = range / 4
     if delta == 0 then
       let v = rnd._raw_int(ic.min, ic.max)
-      return _IntChoice(v, ic.min, ic.max, ic.shrink_towards)
+      return _IntChoice(v, ic.min, ic.max, ic.shrink_towards, ic.forced)
     end
     let offset = rnd._raw_int(-delta, delta)
     let raw = ic.value + offset
     let v = raw.max(ic.min).min(ic.max)
-    _IntChoice(v, ic.min, ic.max, ic.shrink_towards)
+    _IntChoice(v, ic.min, ic.max, ic.shrink_towards, ic.forced)
 
   fun _perturb_float(fc: _FloatChoice, rnd: Randomness ref): _Choice val =>
     if fc.min == fc.max then return fc end

@@ -382,7 +382,7 @@ class \nodoc\ iso _GenWithExamplesTest is UnitTest
   fun name(): String => "Gen/with_examples"
 
   fun apply(h: TestHelper) ? =>
-    // Test that with_examples biases generation towards the example values
+    // Test that with_examples guarantees each example is generated exactly once
     let gen = Generators.u8().with_examples([U8(0); U8(1); U8(2)])
     let rnd = Randomness(12345)
 
@@ -390,7 +390,7 @@ class \nodoc\ iso _GenWithExamplesTest is UnitTest
     var count_1: USize = 0
     var count_2: USize = 0
     var count_other: USize = 0
-    let n: USize = 10_000
+    let n: USize = 20  // Small number to verify exact sequence
 
     for i in Range[USize].till(0, n) do
       let v = gen.generate(rnd)?
@@ -405,24 +405,47 @@ class \nodoc\ iso _GenWithExamplesTest is UnitTest
       end
     end
 
-    // Each example should appear roughly 1/10 * 1/3 = 1/30 of the time
-    // Other values should appear roughly 9/10 = 90% of the time
-    let expected_example_per_type = (n * 3) / 100  // ~3.33%
-    let expected_other = (n * 90) / 100  // 90%
+    // First 3 calls should be examples 0, 1, 2 in order
+    // Rest should be from underlying generator
+    h.assert_eq[USize](count_0, 1, "Example 0 should appear exactly once")
+    h.assert_eq[USize](count_1, 1, "Example 1 should appear exactly once")
+    h.assert_eq[USize](count_2, 1, "Example 2 should appear exactly once")
+    h.assert_eq[USize](count_other, n - 3, "Other values should appear for remaining calls")
 
-    h.assert_true(
-      (count_0 + count_1 + count_2) > expected_example_per_type,
-      "Example values not generated frequently enough: 0=" + count_0.string() +
-      " 1=" + count_1.string() + " 2=" + count_2.string())
-    
-    h.assert_true(
-      count_other > (expected_other / 2),  // Allow some tolerance
-      "Non-example values not generated: " + count_other.string())
+class \nodoc\ iso _GenWithExamplesGuaranteeTest is UnitTest
+  fun name(): String => "Gen/with_examples_guarantee"
 
-    // All examples should be generated at least once
-    h.assert_true(count_0 > 0, "Example 0 never generated")
-    h.assert_true(count_1 > 0, "Example 1 never generated")
-    h.assert_true(count_2 > 0, "Example 2 never generated")
+  fun apply(h: TestHelper) ? =>
+    // Test that examples are guaranteed even with a degenerate Randomness
+    // that always returns max value (would never produce 0, 1, 2 on its own)
+    let gen = Generators.u8(100, 200).with_examples([U8(0); U8(1); U8(2)])
+    let rnd = Randomness(12345)
+
+    var count_0: USize = 0
+    var count_1: USize = 0
+    var count_2: USize = 0
+    var count_in_range: USize = 0
+    let n: USize = 20
+
+    for i in Range[USize].till(0, n) do
+      let v = gen.generate(rnd)?
+      if v == 0 then
+        count_0 = count_0 + 1
+      elseif v == 1 then
+        count_1 = count_1 + 1
+      elseif v == 2 then
+        count_2 = count_2 + 1
+      else
+        count_in_range = count_in_range + 1
+        h.assert_true((v >= 100) and (v <= 200), "Value out of range: " + v.string())
+      end
+    end
+
+    // Examples 0, 1, 2 should appear even though underlying generator only produces 100-200
+    h.assert_eq[USize](count_0, 1, "Example 0 should appear exactly once")
+    h.assert_eq[USize](count_1, 1, "Example 1 should appear exactly once")
+    h.assert_eq[USize](count_2, 1, "Example 2 should appear exactly once")
+    h.assert_eq[USize](count_in_range, n - 3, "Underlying generator values for remaining calls")
 
 class \nodoc\ iso _GenWithExamplesEmptyTest is UnitTest
   fun name(): String => "Gen/with_examples_empty"

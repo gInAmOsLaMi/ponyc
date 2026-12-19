@@ -92,6 +92,35 @@ class box Generator[T] is GenObj[T]
           end
       end)
 
+  fun with_examples(examples: ReadSeq[T]): Generator[box->T] =>
+    """
+    Add example values that should be generated frequently.
+
+    The returned generator yields values from `examples` with approximately
+    10% probability (1 in 10), and values from this generator otherwise.
+    This ensures the example values are regularly exercised during property
+    testing.
+
+    For value types (like `U8`, `I32`, `Bool`, etc.), `Generator[box->T]`
+    is the same as `Generator[T]`. For reference types, it returns a
+    generator of boxed references to the values.
+
+    Example:
+    ```pony
+    Generators.u8().with_examples([0; 1; 2])
+    ```
+    """
+    if examples.size() == 0 then
+      this.map[box->T]({(t: T): box->T => t})
+    else
+      let example_gen = Generators.one_of(examples)
+      let original_as_box = this.map[box->T]({(t: T): box->T => t})
+      Generators.frequency[box->T]([
+        (9, original_as_box)
+        (1, example_gen)
+      ])
+    end
+
 type WeightedGenerator[T] is (USize, Generator[T] box)
   """
   A generator with an associated weight, used in `Generators.frequency`.

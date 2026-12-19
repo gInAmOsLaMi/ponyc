@@ -378,6 +378,67 @@ class \nodoc\ iso _GenOneOfSafeTest is UnitTest
       Generators.one_of_safe[U8](Array[U8](0))?
     })
 
+class \nodoc\ iso _GenWithExamplesTest is UnitTest
+  fun name(): String => "Gen/with_examples"
+
+  fun apply(h: TestHelper) ? =>
+    // Test that with_examples biases generation towards the example values
+    let gen = Generators.u8().with_examples([U8(0); U8(1); U8(2)])
+    let rnd = Randomness(12345)
+
+    var count_0: USize = 0
+    var count_1: USize = 0
+    var count_2: USize = 0
+    var count_other: USize = 0
+    let n: USize = 10_000
+
+    for i in Range[USize].till(0, n) do
+      let v = gen.generate(rnd)?
+      if v == 0 then
+        count_0 = count_0 + 1
+      elseif v == 1 then
+        count_1 = count_1 + 1
+      elseif v == 2 then
+        count_2 = count_2 + 1
+      else
+        count_other = count_other + 1
+      end
+    end
+
+    // Each example should appear roughly 1/10 * 1/3 = 1/30 of the time
+    // Other values should appear roughly 9/10 = 90% of the time
+    let expected_example_per_type = (n * 3) / 100  // ~3.33%
+    let expected_other = (n * 90) / 100  // 90%
+
+    h.assert_true(
+      (count_0 + count_1 + count_2) > expected_example_per_type,
+      "Example values not generated frequently enough: 0=" + count_0.string() +
+      " 1=" + count_1.string() + " 2=" + count_2.string())
+    
+    h.assert_true(
+      count_other > (expected_other / 2),  // Allow some tolerance
+      "Non-example values not generated: " + count_other.string())
+
+    // All examples should be generated at least once
+    h.assert_true(count_0 > 0, "Example 0 never generated")
+    h.assert_true(count_1 > 0, "Example 1 never generated")
+    h.assert_true(count_2 > 0, "Example 2 never generated")
+
+class \nodoc\ iso _GenWithExamplesEmptyTest is UnitTest
+  fun name(): String => "Gen/with_examples_empty"
+
+  fun apply(h: TestHelper) ? =>
+    // Empty examples should still work (just behave like the original generator)
+    let gen = Generators.u8().with_examples(Array[U8](0))
+    let rnd = Randomness(12345)
+    
+    var count: USize = 0
+    for i in Range[USize].till(0, 100) do
+      let v = gen.generate(rnd)?
+      count = count + 1
+    end
+    h.assert_eq[USize](count, 100)
+
 class \nodoc\ iso _SeqOfTest is UnitTest
   fun name(): String => "Gen/seq_of"
 

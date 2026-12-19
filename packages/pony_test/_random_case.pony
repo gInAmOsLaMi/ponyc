@@ -2490,6 +2490,53 @@ class \nodoc\ iso _SerializerNaNRoundTripTest is UnitTest
     else h.fail("expected IntChoice")
     end
 
+class \nodoc\ iso _SerializerBackwardCompatTest is UnitTest
+  fun name(): String => "serializer/backward_compat_int_choice"
+
+  fun apply(h: TestHelper) ? =>
+    // Old format (5 parts, no forced flag) - should deserialize with forced=false
+    let old_format = "ponytest v1\nI 42 0 100 0\n"
+    match _ChoiceSerializer.deserialize(old_format)
+    | let restored: Array[_Choice val] val =>
+      h.assert_eq[USize](restored.size(), 1)
+      match restored(0)?
+      | let ic: _IntChoice =>
+        h.assert_eq[I128](ic.value, 42)
+        h.assert_eq[I128](ic.min, 0)
+        h.assert_eq[I128](ic.max, 100)
+        h.assert_false(ic.forced, "Old format should have forced=false")
+      else h.fail("expected IntChoice")
+      end
+    else h.fail("Old format should deserialize successfully")
+    end
+
+    // New format (6 parts with forced flag) - should deserialize with forced=true
+    let new_format = "ponytest v1\nI 42 0 100 0 true\n"
+    match _ChoiceSerializer.deserialize(new_format)
+    | let restored: Array[_Choice val] val =>
+      h.assert_eq[USize](restored.size(), 1)
+      match restored(0)?
+      | let ic: _IntChoice =>
+        h.assert_eq[I128](ic.value, 42)
+        h.assert_true(ic.forced, "New format with true should have forced=true")
+      else h.fail("expected IntChoice")
+      end
+    else h.fail("New format should deserialize successfully")
+    end
+
+    // Round-trip new format
+    let choices: Array[_Choice val] val = [ _IntChoice(42, 0, 100, 0, true) ]
+    let text: String val = _ChoiceSerializer.serialize(choices)
+    match _ChoiceSerializer.deserialize(text)
+    | let restored: Array[_Choice val] val =>
+      match restored(0)?
+      | let ic: _IntChoice =>
+        h.assert_true(ic.forced, "Round-trip should preserve forced=true")
+      else h.fail("expected IntChoice")
+      end
+    else h.fail("Round-trip should work")
+    end
+
 class \nodoc\ iso _EncodeNameSafeCharsTest is UnitTest
   fun name(): String => "regression_db/encode_name/safe_chars"
 

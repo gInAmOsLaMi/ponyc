@@ -135,6 +135,7 @@ actor \nodoc\ Main is TestList
     test(_SerializerBadLineTest)
     test(_SerializerFloatExactBitsTest)
     test(_SerializerNaNRoundTripTest)
+    test(_SerializerBackwardCompatTest)
 
     // Regression DB tests
     test(_EncodeNameSafeCharsTest)

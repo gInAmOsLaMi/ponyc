@@ -86,11 +86,16 @@ primitive _ChoiceSerializer
       try
         let kind = parts(0)?
         if kind == "I" then
-          if parts.size() != 6 then return None end
+          // Accept both old format (5 parts, no forced flag) and new format (6 parts with forced flag)
+          if (parts.size() != 5) and (parts.size() != 6) then return None end
           let forced =
-            if parts(5)? == "true" then true
-            elseif parts(5)? == "false" then false
-            else return None
+            if parts.size() == 6 then
+              if parts(5)? == "true" then true
+              elseif parts(5)? == "false" then false
+              else return None
+              end
+            else
+              false // Old format: no forced flag means not forced
             end
           choices.push(_IntChoice(
             parts(1)?.i128()?,

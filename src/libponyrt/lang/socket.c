@@ -865,7 +865,6 @@ PONY_API bool pony_os_sockname(int fd, ipaddress_t* ipaddr)
   if(getsockname((SOCKET)fd, &ipaddr->addr.sa, &len) != 0)
     return false;
 
-  map_any_to_loopback(&ipaddr->addr.sa);
   return true;
 }
 
@@ -876,7 +875,6 @@ PONY_API bool pony_os_peername(int fd, ipaddress_t* ipaddr)
   if(getpeername((SOCKET)fd, &ipaddr->addr.sa, &len) != 0)
     return false;
 
-  map_any_to_loopback(&ipaddr->addr.sa);
   return true;
 }
 

@@ -131,6 +131,7 @@ actor \nodoc\ Main is TestList
     test(_TestUDPDisposeInitRace)
     test(_TestUDPSocketState)
     test(_TestUDPEcho)
+    test(_TestUDPSocketLocalAddress)
 
     // DNS / NetAddress tests (no sockets)
     test(_TestDNSBroadcastIP4)

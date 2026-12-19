@@ -879,3 +879,46 @@ actor \nodoc\ _TestUDPSocketStateActor[UDP: UDPBackend ref]
       _udp.getsockopt_u32(OSSockOpt.sol_socket(), OSSockOpt.so_rcvbuf())
     _h.assert_eq[U32](1, err_closed)
     _h.complete(true)
+
+class \nodoc\ iso _TestUDPSocketLocalAddress is UnitTest
+  """
+  Test that local_address() returns the actual bound address, not loopback.
+  When binding to 0.0.0.0, local_address() should return 0.0.0.0, not 127.0.0.1.
+  """
+  fun name(): String => "net/UDPSocketLocalAddress"
+
+  fun apply(h: TestHelper) =>
+    h.long_test(5_000_000_000)
+    _TestUDPSocketLocalAddressActor(h)
+
+actor \nodoc\ _TestUDPSocketLocalAddressActor is (UDPSocketActor & UDPLifecycleEventReceiver)
+  var _udp: UDPSocket = UDPSocket.none()
+  let _h: TestHelper
+
+  new create(h: TestHelper) =>
+    _h = h
+    _udp = UDPSocket(UDPAuth(h.env.root), "0.0.0.0", "0", this, this where ip_version = IP4)
+
+  fun ref _socket(): UDPSocket => _udp
+
+  fun ref _on_bound() =>
+    let addr = _udp.local_address()
+    _h.assert_true(addr.ip4(), "Should be IPv4")
+    _h.assert_eq[U16](0, addr.port(), "Port should be assigned")
+    // Verify the IP address is the bound address, not loopback
+    try
+      let host_port = addr.name(None, false)?
+      let host = host_port._1
+      _h.assert_eq[String]("0.0.0.0", host,
+        "local_address() should return bound address 0.0.0.0, not loopback")
+    else
+      _h.fail("name() failed")
+    end
+    _h.complete(true)
+
+  fun ref _on_bind_failure() =>
+    _h.fail("Bind failed")
+    _h.complete(false)
+
+  fun ref _on_received(data: Array[U8] iso, from: NetAddress val): ReadAction =>
+    KeepReading

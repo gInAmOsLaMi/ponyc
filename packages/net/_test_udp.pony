@@ -904,7 +904,7 @@ actor \nodoc\ _TestUDPSocketLocalAddressActor is (UDPSocketActor & UDPLifecycleE
   fun ref _on_bound() =>
     let addr = _udp.local_address()
     _h.assert_true(addr.ip4(), "Should be IPv4")
-    _h.assert_eq[U16](0, addr.port(), "Port should be assigned")
+    _h.assert_true(addr.port() > 0, "Port should be assigned")
     // Verify the IP address is the bound address, not loopback
     try
       let host_port = addr.name(None, false)?

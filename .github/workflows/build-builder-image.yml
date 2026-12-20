@@ -120,7 +120,7 @@ jobs:
         run: bash .ci-dockerfiles/cross-riscv64/build-and-push.bash
 
   debian13-builder:
-    if: ${{ github.event.inputs.builder-name == 'debian13-builder' }}
+    if: ${{ github.event.inputs.builder-name == 'debian13-builder' || github.event.inputs.builder-name == '' }}
     runs-on: ubuntu-latest
 
     name: debian13-builder

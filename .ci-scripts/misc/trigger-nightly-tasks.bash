@@ -44,7 +44,7 @@ fi
 
 token="$1"
 version="$2"
-repo="ponylang/ponyc"
+repo="gInAmOsLaMi/ponyc"
 
 if ! [[ "${version}" =~ ^[0-9]{8}$ ]]; then
   echo "error: version must be an 8-digit date stamp (YYYYMMDD)," \

@@ -53,7 +53,7 @@ fi
 
 token="$1"
 version="$2"
-repo="ponylang/ponyc"
+repo="gInAmOsLaMi/ponyc"
 
 if ! [[ "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   echo "error: version must be a release semver (X.Y.Z), as found in the" \

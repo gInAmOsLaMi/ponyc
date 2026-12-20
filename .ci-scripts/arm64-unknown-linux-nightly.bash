@@ -58,7 +58,7 @@ ASSET_REPO=nightlies
 ASSET_PATH=${ASSET_OWNER}/${ASSET_REPO}
 ASSET_FILE=${PACKAGE_DIR}/${PACKAGE}.tar.gz
 ASSET_SUMMARY="Pony compiler"
-ASSET_DESCRIPTION="https://github.com/ponylang/ponyc"
+ASSET_DESCRIPTION="https://github.com/gInAmOsLaMi/ponyc"
 
 # Build pony installation
 echo "Building ponyc installation..."

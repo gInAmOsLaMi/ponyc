@@ -7,7 +7,7 @@ set -o nounset
 # *** You should already be logged in to GHCR when you run this ***
 #
 
-NAME="ghcr.io/ponylang/ponyc-ci-debian13-builder"
+NAME="ghcr.io/${GHCR_ORG:-ginamoslami}/ponyc-ci-debian13-builder"
 TODAY=$(date +%Y%m%d)
 DOCKERFILE_DIR="$(dirname "$0")"
 BUILDER="debian13-builder-$(date +%s)"

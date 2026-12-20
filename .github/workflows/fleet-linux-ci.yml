@@ -33,10 +33,17 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Install system deps
+        # clang + zlib1g-dev are load-bearing: ponyc uses clang as its
+        # link driver, and tools/lib pony_compiler declares use "lib:z".
+        # Deps mirror upstream's .ci-dockerfiles/debian13-builder (the
+        # image that builds their nightlies) minus the CMake/LLVM pieces
+        # we don't need for pure-Pony tool builds. First run (50687364118)
+        # died exit 255 at link without these.
         run: |
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends \
-            build-essential git curl ca-certificates unzip
+            build-essential clang git curl ca-certificates unzip \
+            zlib1g-dev libssl-dev
 
       - name: Install pinned ponyc (nightly-20261219, debian13)
         # Tools are pure Pony (no pony_asio_event_* FFI), so the pin is

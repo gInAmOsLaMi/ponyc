@@ -1,0 +1,78 @@
+name: Fleet Linux CI
+
+# Fork-side CI, fleet doctrine: Linux (Debian 13) ONLY. The inherited
+# upstream workflows (Windows/macOS/BSD/releases/cloudsmith) are disabled
+# on this fork — partner's call, 2026-12-20. This workflow covers the
+# fork's own delta: the pony-agent-server references+outline queries
+# (upstream PR #8029, closed by choice pending ponylang/ponyc#8034).
+#
+# Build recipe proven locally before committing (box ponyc 0.78.2):
+#   - tools are pure Pony: no CMake, no compiler build needed
+#   - version.pony generated from version.pony.in (upstream CMake does
+#     this; we sed it)
+#   - fixture-compiling tests need PONYPATH=<repo>/packages (the shape
+#     upstream CMakeLists.txt:1137 sets for ctest)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  agent-server:
+    name: pony-agent-server (Debian 13, nightly pinned)
+    runs-on: ubuntu-latest
+    container:
+      image: debian:13
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install system deps
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends \
+            build-essential git curl ca-certificates unzip
+
+      - name: Install pinned ponyc (nightly-20261219, debian13)
+        # Tools are pure Pony (no pony_asio_event_* FFI), so the pin is
+        # about reproducibility, not arity. 20261219 matches the rest of
+        # the fleet (PonyIRCBot) — one toolchain story.
+        run: |
+          sh -c "$(curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/gInAmOsLaMi/ponyup/refs/heads/main/ponyup-init.sh)"
+          export PATH="$HOME/.local/share/ponyup/bin:$PATH"
+          ponyup update ponyc nightly 20261219
+          ponyup default x86_64-linux-debian13 2>/dev/null || true
+          echo "$HOME/.local/share/ponyup/bin" >> "$GITHUB_PATH"
+          ponyc --version
+
+      - name: Generate version.pony files (CMake does this upstream)
+        run: |
+          V="$(cat VERSION)"
+          for t in pony-agent-server pony-lsp pony-doc; do
+            [ -f "tools/$t/version.pony.in" ] && \
+              sed "s/@PONYC_VERSION@/$V/" "tools/$t/version.pony.in" > "tools/$t/version.pony"
+          done
+
+      - name: Build test suite + server binary
+        run: |
+          ponyc --debug -b pas-test -o build \
+            -p tools/lib/ponylang/pony_compiler -p tools \
+            tools/pony-agent-server/test
+          ponyc --debug -b pony-agent-server -o build \
+            -p tools/lib/ponylang/pony_compiler -p tools \
+            tools/pony-agent-server
+
+      - name: Test (62 expected, fixture tests need PONYPATH)
+        working-directory: tools/pony-agent-server/test
+        run: |
+          PONYPATH="${GITHUB_WORKSPACE}/packages" \
+            "${GITHUB_WORKSPACE}/build/pas-test"
+        # pony_test exits nonzero on any FAILED — the gate is real.
+
+      - name: Server smoke
+        run: ./build/pony-agent-server --version

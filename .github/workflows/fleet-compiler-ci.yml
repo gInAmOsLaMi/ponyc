@@ -1,0 +1,57 @@
+name: Fleet Compiler CI
+
+# Fork reuse (partner order 2026-12-20): the upstream pr.yml Linux lane +
+# nightlies.yml debian13 recipe, on OUR builder image and account. Linux
+# only, debian13 only. Dispatch-only for now (first run seeds our own
+# libs cache under ghcr.io/ginamoslami; later runs hit it).
+#
+# What this proves that Fleet Linux CI (tools-only) cannot: the fork's
+# C++ compiler + runtime + stdlib build clean on debian13 and pass the
+# ci-core suite — i.e. our fork is a viable toolchain source, the same
+# claim the pony-webframework toolchain image makes, verified in-fork.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Sundays 05:30 UTC — after the fleet weekly consolidation, weekly
+    # drift radar for the fork toolchain.
+    - cron: "30 5 * * 0"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  ponyc-x86_64-linux-debian13:
+    runs-on: ubuntu-latest
+    name: ponyc build + ci-core tests (debian13)
+    container:
+      image: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261220
+      options: --user pony --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: Ensure libs (cached OCI blob under our org, else build+push)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261220
+          LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
+        run: python3 .ci-scripts/libs-cache/pr_libs_cache.py --ensure --branch-cache --image "$LIBS_IMAGE" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
+
+      - name: Configure + build (x86-64-debug preset, upstream's test shape)
+        run: |
+          cmake --preset x86-64-debug
+          cmake --build --preset x86-64-debug
+
+      - name: Test (ci-core label, upstream's gate)
+        run: |
+          PONY_TEST_DEBUGGER="$(.ci-scripts/test-debugger.sh lldb)"
+          export PONY_TEST_DEBUGGER
+          PONY_DEBUG=1 ctest --preset x86-64-debug -L ci-core
+
+      - name: Build the tools too (same tree the lean CI covers, now via CMake)
+        run: cmake --build --preset x86-64-debug --target pony-agent-server-tests
+
+      - name: Test pony-agent-server
+        run: ctest --preset x86-64-debug -R pony-agent-server-tests

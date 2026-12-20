@@ -13,9 +13,9 @@ name: Fleet Compiler CI
 on:
   workflow_dispatch:
   schedule:
-    # Sundays 05:30 UTC — after the fleet weekly consolidation, weekly
-    # drift radar for the fork toolchain.
-    - cron: "30 5 * * 0"
+    # Sundays 14:30 UTC = 22:30 PH — inside the partner work window (22:00-08:00 PH),
+    # after the fleet weekly consolidation; drift radar for the fork toolchain.
+    - cron: "30 14 * * 0"
 
 permissions:
   contents: read

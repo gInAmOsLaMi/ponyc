@@ -1,5 +1,9 @@
 name: Build Builder Image
 
+# Fork reuse (partner order 2026-12-20): upstream workflow, our account.
+# Choices narrowed to debian13-builder (Linux-only doctrine); the image
+# pushes to ghcr.io/ginamoslami/ via GHCR_ORG default in build-and-push.bash.
+
 on:
   workflow_dispatch:
     inputs:
@@ -8,19 +12,7 @@ on:
         required: true
         type: choice
         options:
-          - alpine3.23-builder
-          - alpine3.24-builder
-          - arm64-unknown-linux-ubuntu24.04-builder
-          - cross-riscv64
           - debian13-builder
-          - ubuntu26.04-builder
-          - ubuntu26.04-builder-with-libressl-3.9.2
-          - ubuntu26.04-builder-with-libressl-4.3.3
-          - ubuntu26.04-builder-with-openssl-1.1.1w
-          - ubuntu26.04-builder-with-openssl-3.6.5
-          - ubuntu26.04-builder-with-openssl-4.0.3
-          - x86-64-unknown-linux-fedora45-builder
-          - x86-64-unknown-linux-ubuntu24.04-builder
       ref:
         description: "Git ref to check out (default: triggering ref)"
         required: false

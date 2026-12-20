@@ -194,7 +194,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/ponylang/ponyc-ci-stdlib-builder:release
+      image: ghcr.io/ginamoslami/ponyc-ci-stdlib-builder:release
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -224,7 +224,7 @@ jobs:
           ref: "main"
           token: ${{ secrets.RELEASE_TOKEN }}
       - name: Trigger
-        uses: docker://ghcr.io/ponylang/release-bot-action:0.6.6
+        uses: docker://ghcr.io/ginamoslami/release-bot-action:0.6.6
         with:
           entrypoint: trigger-release-announcement
         env:

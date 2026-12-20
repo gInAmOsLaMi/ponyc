@@ -69,10 +69,10 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
             debugger: lldb
             directives: pool_memalign
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
             debugger: lldb
             directives: runtimestats
 
@@ -147,10 +147,10 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
             cc: clang
             cxx: clang++
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
             cc: gcc
             cxx: g++
 
@@ -210,7 +210,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
 
     name: systematic testing tests
     container:
@@ -258,7 +258,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
 
     name: thin-lto smoke
     container:
@@ -315,7 +315,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
             debugger: lldb
 
     name: release with always-assert
@@ -423,26 +423,26 @@ jobs:
       max-parallel: 2
       matrix:
         image:
-          - ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
         directives:
           - pool_memalign,address_sanitizer,undefined_behavior_sanitizer
         runtime: [debug, release]
         suite: [ci-core, weekly-stdlib, thin-lto-programs, thin-lto-libs]
         # #7282 tracks adding ThreadSanitizer rows for the thin LTO suites.
         include:
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
             directives: thread_sanitizer,undefined_behavior_sanitizer
             runtime: debug
             suite: ci-core
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
             directives: thread_sanitizer,undefined_behavior_sanitizer
             runtime: debug
             suite: weekly-stdlib
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
             directives: thread_sanitizer,undefined_behavior_sanitizer
             runtime: release
             suite: ci-core
-          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
             directives: thread_sanitizer,undefined_behavior_sanitizer
             runtime: release
             suite: weekly-stdlib

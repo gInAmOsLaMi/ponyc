@@ -21,7 +21,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/ponylang/ponyc-ci-stdlib-builder:release
+      image: ghcr.io/ginamoslami/ponyc-ci-stdlib-builder:release
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2

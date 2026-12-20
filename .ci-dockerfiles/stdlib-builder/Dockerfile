@@ -1,5 +1,5 @@
 ARG FROM_TAG=release
-FROM ghcr.io/ponylang/ponyc:${FROM_TAG}
+FROM ghcr.io/ginamoslami/ponyc:${FROM_TAG}
 
 LABEL org.opencontainers.image.source="https://github.com/ponylang/ponyc"
 

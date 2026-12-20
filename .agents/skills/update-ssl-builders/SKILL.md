@@ -84,7 +84,7 @@ Each series update gets its own PR. The PR replaces the old builder with the new
     ```yaml
     - ssl-name: <library>-<new-version>
       ssl-flag: '<flag from mapping table>'
-      image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder-with-<library>-<new-version>:<YYYYMMDD>
+      image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder-with-<library>-<new-version>:<YYYYMMDD>
     ```
 12. Commit and push.
 13. Wait for PR CI to pass. The `ssl-backends-test` suite should now include the new builder and its `net`/`crypto` tests should pass.

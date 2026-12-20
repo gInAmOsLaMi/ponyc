@@ -39,7 +39,7 @@ esac
 
 DOCKERFILE_DIR="$(dirname "$0")"
 BUILDER="ponyc-versioned-release-builder-$(date +%s)"
-NAME="ghcr.io/ponylang/ponyc:${VERSION}-${ARCH_TAG}"
+NAME="ghcr.io/ginamoslami/ponyc:${VERSION}-${ARCH_TAG}"
 
 echo "Building ${VERSION}-${ARCH_TAG} image"
 docker buildx create --use --name "${BUILDER}"

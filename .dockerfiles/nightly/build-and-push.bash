@@ -13,7 +13,7 @@ set -o nounset
 #
 
 DOCKERFILE_DIR="$(dirname "$0")"
-NAME="ghcr.io/ponylang/ponyc:nightly"
+NAME="ghcr.io/ginamoslami/ponyc:nightly"
 BUILDER="ponyc-nightly-builder-$(date +%s)"
 
 docker buildx create --use --name "${BUILDER}"

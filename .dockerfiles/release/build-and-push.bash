@@ -19,7 +19,7 @@ set -o nounset
 DOCKERFILE_DIR="$(dirname "$0")"
 
 # Build and push "release" tag e.g. ponylang/ponyup:release
-NAME="ghcr.io/ponylang/ponyc:release"
+NAME="ghcr.io/ginamoslami/ponyc:release"
 BUILDER="ponyc-release-builder-$(date +%s)"
 docker buildx create --use --name "${BUILDER}"
 docker buildx build --provenance false --sbom false --platform linux/arm64,linux/amd64 --pull --push -t "${NAME}" "${DOCKERFILE_DIR}"

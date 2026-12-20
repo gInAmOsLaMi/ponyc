@@ -1,5 +1,5 @@
 ARG FROM_TAG=20260908
-FROM ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:${FROM_TAG}
+FROM ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:${FROM_TAG}
 
 LABEL org.opencontainers.image.source="https://github.com/ponylang/ponyc"
 

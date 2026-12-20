@@ -21,7 +21,7 @@ fi
 
 set -o nounset
 
-NAME="ghcr.io/ponylang/ponyc"
+NAME="ghcr.io/ginamoslami/ponyc"
 
 sources=()
 

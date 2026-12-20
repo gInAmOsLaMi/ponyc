@@ -10,7 +10,7 @@ disable-model-invocation: false
 
 Use this skill when adding a new distro/version (e.g. Ubuntu 26.04) so ponyc produces release and nightly artifacts users can install via ponyup.
 
-The procedure encodes the **multi-platform builder pattern** — a single `.ci-dockerfiles/<distro><version>-builder/` directory containing one Dockerfile and one `build-and-push.bash` that builds and publishes a multi-arch image (linux/amd64 + linux/arm64) under `ghcr.io/ponylang/ponyc-ci-<distro><version>-builder`. This is the pattern used by Alpine 3.23+. New release-target adds — including new Ubuntu versions — should use it. Older builders still use a per-arch pattern (separate `x86-64-unknown-linux-...-builder/` and `arm64-unknown-linux-...-builder/` directories); leave those alone, don't migrate them as part of an add.
+The procedure encodes the **multi-platform builder pattern** — a single `.ci-dockerfiles/<distro><version>-builder/` directory containing one Dockerfile and one `build-and-push.bash` that builds and publishes a multi-arch image (linux/amd64 + linux/arm64) under `ghcr.io/ginamoslami/ponyc-ci-<distro><version>-builder`. This is the pattern used by Alpine 3.23+. New release-target adds — including new Ubuntu versions — should use it. Older builders still use a per-arch pattern (separate `x86-64-unknown-linux-...-builder/` and `arm64-unknown-linux-...-builder/` directories); leave those alone, don't migrate them as part of an add.
 
 **Out of scope:**
 - CI test-only workflows: `pr.yml`, `ponyc-weekly-checks.yml`, `stress-test-*.yml`. These reference Linux images for testing ponyc itself, not for producing release artifacts. Don't touch them. `ponyc-tier2.yml` is the one exception: a new distro family gets Tier 2 coverage in the same PR (step 9).
@@ -92,7 +92,7 @@ set -o nounset
 # *** You should already be logged in to GHCR when you run this ***
 #
 
-NAME="ghcr.io/ponylang/ponyc-ci-<distro><version>-builder"
+NAME="ghcr.io/ginamoslami/ponyc-ci-<distro><version>-builder"
 TODAY=$(date +%Y%m%d)
 DOCKERFILE_DIR="$(dirname "$0")"
 BUILDER="<distro><version>-builder-$(date +%s)"
@@ -201,7 +201,7 @@ If the build fails: **STOP**. Read the failed logs with `gh run view "$RUN_ID" -
 
 ### 8. Discover the published tag
 
-The successful build pushes `ghcr.io/ponylang/ponyc-ci-<distro><version>-builder:YYYYMMDD`, and the run's log names it in buildx's `pushing manifest for ...` line. Read it from the log:
+The successful build pushes `ghcr.io/ginamoslami/ponyc-ci-<distro><version>-builder:YYYYMMDD`, and the run's log names it in buildx's `pushing manifest for ...` line. Read it from the log:
 
 ```bash
 RUN_ID=$(gh run list --workflow=build-builder-image.yml \
@@ -227,7 +227,7 @@ Files and matrices to edit:
 Worked example for Ubuntu 26.04, x86_64-linux matrices in `release.yml` and `nightlies.yml`:
 
 ```yaml
-- image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:<tag>
+- image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:<tag>
   name: x86-64-unknown-linux-ubuntu26.04
   triple-os: linux-ubuntu26.04
   triple-vendor: unknown
@@ -240,7 +240,7 @@ The arm64-linux matrix entry in those files uses the **same** `image:` string bu
 **A new distro family also gets Tier 2 coverage.** In `.github/workflows/ponyc-tier2.yml`, add one entry to the `x86_64-linux` matrix and one to the `arm64-linux` matrix, the way #7312 added Debian 13:
 
 ```yaml
-- image: ghcr.io/ponylang/ponyc-ci-<distro><version>-builder:<tag>
+- image: ghcr.io/ginamoslami/ponyc-ci-<distro><version>-builder:<tag>
   name: x86-64 Linux glibc <distro><version>
 ```
 

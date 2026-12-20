@@ -29,7 +29,7 @@ jobs:
         id: build
         run: |
           bash .ci-dockerfiles/x86-64-unknown-linux-arch-builder/build-and-push.bash
-          image=$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/ponylang/ponyc-ci-x86-64-unknown-linux-arch-builder:latest)
+          image=$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/ginamoslami/ponyc-ci-x86-64-unknown-linux-arch-builder:latest)
           echo "image=${image}" >> "$GITHUB_OUTPUT"
       # cancelled() too: a job that hits its time limit ends cancelled, not failed.
       - name: Send alert on failure or cancellation
@@ -110,7 +110,7 @@ jobs:
         id: build
         run: |
           bash .ci-dockerfiles/x86-64-unknown-linux-tumbleweed-builder/build-and-push.bash
-          image=$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/ponylang/ponyc-ci-x86-64-unknown-linux-tumbleweed-builder:latest)
+          image=$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/ginamoslami/ponyc-ci-x86-64-unknown-linux-tumbleweed-builder:latest)
           echo "image=${image}" >> "$GITHUB_OUTPUT"
       # cancelled() too: a job that hits its time limit ends cancelled, not failed.
       - name: Send alert on failure or cancellation

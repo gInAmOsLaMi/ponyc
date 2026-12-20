@@ -7,7 +7,7 @@ set -o nounset
 # *** You should already be logged in to GHCR when you run this ***
 #
 
-NAME="ghcr.io/ponylang/ponyc-ci-alpine3.23-builder"
+NAME="ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder"
 TODAY=$(date +%Y%m%d)
 DOCKERFILE_DIR="$(dirname "$0")"
 BUILDER="alpine3.23-builder-$(date +%s)"

@@ -14,12 +14,12 @@ DOCKERFILE_DIR="$(dirname "$0")"
 FROM_TAG=release
 TAG_AS=release
 docker build --pull --build-arg FROM_TAG="${FROM_TAG}" \
-  -t ghcr.io/ponylang/ponyc-ci-stdlib-builder:"${TAG_AS}" "${DOCKERFILE_DIR}"
-docker push ghcr.io/ponylang/ponyc-ci-stdlib-builder:"${TAG_AS}"
+  -t ghcr.io/ginamoslami/ponyc-ci-stdlib-builder:"${TAG_AS}" "${DOCKERFILE_DIR}"
+docker push ghcr.io/ginamoslami/ponyc-ci-stdlib-builder:"${TAG_AS}"
 
 # built from ponyc nightly tag
 FROM_TAG=nightly
 TAG_AS=nightly
 docker build --pull --build-arg FROM_TAG="${FROM_TAG}" \
-  -t ghcr.io/ponylang/ponyc-ci-stdlib-builder:"${TAG_AS}" "${DOCKERFILE_DIR}"
-docker push ghcr.io/ponylang/ponyc-ci-stdlib-builder:"${TAG_AS}"
+  -t ghcr.io/ginamoslami/ponyc-ci-stdlib-builder:"${TAG_AS}" "${DOCKERFILE_DIR}"
+docker push ghcr.io/ginamoslami/ponyc-ci-stdlib-builder:"${TAG_AS}"

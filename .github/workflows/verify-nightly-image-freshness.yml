@@ -1,6 +1,6 @@
 name: Verify nightly image freshness
 
-# Watchdog that asserts ghcr.io/ponylang/ponyc:nightly has been updated
+# Watchdog that asserts ghcr.io/ginamoslami/ponyc:nightly has been updated
 # within the last 36 hours. The other workflows' Zulip "alert on failure"
 # steps only fire when their workflow runs — a never-delivered
 # repository_dispatch (e.g. when the Cloudsmith webhook is auto-disabled)
@@ -21,7 +21,7 @@ jobs:
     name: Check :nightly image age
     runs-on: ubuntu-latest
     steps:
-      - name: Verify ghcr.io/ponylang/ponyc:nightly is recent
+      - name: Verify ghcr.io/ginamoslami/ponyc:nightly is recent
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -29,13 +29,13 @@ jobs:
           pushed_at=$(gh api '/orgs/ponylang/packages/container/ponyc/versions?per_page=100' \
             --jq '.[] | select(.metadata.container.tags[]? == "nightly") | .updated_at' | head -1)
           if [ -z "$pushed_at" ]; then
-            echo "::error::Could not find a version tagged 'nightly' for ghcr.io/ponylang/ponyc"
+            echo "::error::Could not find a version tagged 'nightly' for ghcr.io/ginamoslami/ponyc"
             exit 1
           fi
           now_s=$(date -u +%s)
           pushed_s=$(date -u -d "$pushed_at" +%s)
           age_h=$(( (now_s - pushed_s) / 3600 ))
-          echo "ghcr.io/ponylang/ponyc:nightly last updated at $pushed_at (${age_h}h ago)"
+          echo "ghcr.io/ginamoslami/ponyc:nightly last updated at $pushed_at (${age_h}h ago)"
           if [ "$age_h" -gt 36 ]; then
             echo "::error::nightly image is ${age_h}h old (exceeds 36h threshold)"
             exit 1

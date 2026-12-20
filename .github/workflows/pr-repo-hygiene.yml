@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
       - name: Lint markdown
-        uses: docker://ghcr.io/ginamoslami/shared-docker-ci-markdownlint:20260810
+        uses: docker://ghcr.io/ponylang/shared-docker-ci-markdownlint:20260810
 
   lint-shell:
     name: Lint shell scripts
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
       - name: Lint shell scripts
-        uses: docker://ghcr.io/ginamoslami/shared-docker-ci-shellcheck:20260810
+        uses: docker://ghcr.io/ponylang/shared-docker-ci-shellcheck:20260810
 
   verify-changelog:
     name: Verify CHANGELOG is valid
@@ -32,6 +32,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
       - name: Verify CHANGELOG
-        uses: docker://ghcr.io/ginamoslami/changelog-tool:release
+        uses: docker://ghcr.io/ponylang/changelog-tool:release
         with:
           args: changelog-tool verify

@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     name: maybe-build libs (x86-64 Linux glibc)
     container:
-      image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+      image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
       options: --user pony
     steps:
       - name: Checkout
@@ -95,7 +95,7 @@ jobs:
       - name: Ensure libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+          LIBS_IMAGE: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
           LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
         run: python3 .ci-scripts/libs-cache/pr_libs_cache.py --ensure --branch-cache --image "$LIBS_IMAGE" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
 
@@ -111,7 +111,7 @@ jobs:
     runs-on: ubuntu-latest
     name: 'ponyc: x86-64 Linux glibc'
     container:
-      image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+      image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
       options: --user pony --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
     steps:
       - name: Checkout
@@ -119,7 +119,7 @@ jobs:
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+          LIBS_IMAGE: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
           LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
           # Referenced UNQUOTED below so an empty value (fork) vanishes instead of
           # passing as an empty arg (argparse would see it and exit 2).
@@ -187,7 +187,7 @@ jobs:
     runs-on: ubuntu-latest
     name: 'pony-compiler: Linux'
     container:
-      image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+      image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
       options: --user pony
     steps:
       - name: Checkout
@@ -195,7 +195,7 @@ jobs:
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+          LIBS_IMAGE: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
           LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
           # Referenced UNQUOTED below so an empty value (fork) vanishes instead of
           # passing as an empty arg (argparse would see it and exit 2).
@@ -221,7 +221,7 @@ jobs:
     runs-on: ubuntu-latest
     name: 'Tools: Linux'
     container:
-      image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+      image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
       options: --user pony
     steps:
       - name: Checkout
@@ -229,7 +229,7 @@ jobs:
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+          LIBS_IMAGE: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
           LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
           # Referenced UNQUOTED below so an empty value (fork) vanishes instead of
           # passing as an empty arg (argparse would see it and exit 2).
@@ -277,7 +277,7 @@ jobs:
     runs-on: ubuntu-latest
     name: 'ssl-backends: build ponyc'
     container:
-      image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+      image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
       options: --user pony
     steps:
       - name: Checkout
@@ -285,7 +285,7 @@ jobs:
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+          LIBS_IMAGE: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
           LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
           # Referenced UNQUOTED below so an empty value (fork) vanishes instead of
           # passing as an empty arg (argparse would see it and exit 2).
@@ -314,19 +314,19 @@ jobs:
         include:
           - ssl-name: libressl-3.9.2
             ssl-flag: '-Dlibressl'
-            image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder-with-libressl-3.9.2:20260911
+            image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder-with-libressl-3.9.2:20260911
           - ssl-name: libressl-4.3.3
             ssl-flag: '-Dlibressl'
-            image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder-with-libressl-4.3.3:20261014
+            image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder-with-libressl-4.3.3:20261014
           - ssl-name: openssl-1.1.1w
             ssl-flag: '-Dopenssl_1.1.x'
-            image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder-with-openssl-1.1.1w:20260911
+            image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder-with-openssl-1.1.1w:20260911
           - ssl-name: openssl-3.6.5
             ssl-flag: '-Dopenssl_3.0.x'
-            image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder-with-openssl-3.6.5:20261014
+            image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder-with-openssl-3.6.5:20261014
           - ssl-name: openssl-4.0.3
             ssl-flag: '-Dopenssl_4.0.x'
-            image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder-with-openssl-4.0.3:20261014
+            image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder-with-openssl-4.0.3:20261014
     container:
       image: ${{ matrix.image }}
       options: --user pony

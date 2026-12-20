@@ -29,7 +29,7 @@ jobs:
           pushed_at=$(gh api '/orgs/ponylang/packages/container/ponyc/versions?per_page=100' \
             --jq '.[] | select(.metadata.container.tags[]? == "nightly") | .updated_at' | head -1)
           if [ -z "$pushed_at" ]; then
-            echo "::error::Could not find a version tagged 'nightly' for ghcr.io/ginamoslami/ponyc"
+            echo "::error::Could not find a version tagged 'nightly' for ghcr.io/ponylang/ponyc"
             exit 1
           fi
           now_s=$(date -u +%s)

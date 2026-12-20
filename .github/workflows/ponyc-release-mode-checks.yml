@@ -58,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     name: x86-64 Linux musl alpine3.23
     container:
-      image: ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder:20261016
+      image: ghcr.io/ponylang/ponyc-ci-alpine3.23-builder:20261016
       options: --user pony --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
     steps:
       - name: Checkout
@@ -68,7 +68,7 @@ jobs:
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder:20261016
+          LIBS_IMAGE: ghcr.io/ponylang/ponyc-ci-alpine3.23-builder:20261016
           LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
         run: python3 .ci-scripts/libs-cache/resolve_libs_cache.py --branch-cache --image "$LIBS_IMAGE" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
       - name: Build Release Runtime
@@ -101,7 +101,7 @@ jobs:
     runs-on: ubuntu-latest
     name: x86-64 Linux musl alpine3.24
     container:
-      image: ghcr.io/ginamoslami/ponyc-ci-alpine3.24-builder:20261016
+      image: ghcr.io/ponylang/ponyc-ci-alpine3.24-builder:20261016
       options: --user pony --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
     steps:
       - name: Checkout
@@ -111,7 +111,7 @@ jobs:
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-alpine3.24-builder:20261016
+          LIBS_IMAGE: ghcr.io/ponylang/ponyc-ci-alpine3.24-builder:20261016
           LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
         run: python3 .ci-scripts/libs-cache/resolve_libs_cache.py --branch-cache --image "$LIBS_IMAGE" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
       - name: Build Release Runtime
@@ -200,7 +200,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Pull Docker image
-        run: docker pull ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+        run: docker pull ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -213,15 +213,15 @@ jobs:
             -e GITHUB_ACTOR \
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
-            ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016 \
-            python3 .ci-scripts/libs-cache/resolve_libs_cache.py --branch-cache --image "ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
+            ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016 \
+            python3 .ci-scripts/libs-cache/resolve_libs_cache.py --branch-cache --image "ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
       - name: Build Release Runtime
         run: |
           docker run --rm \
             --user pony \
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
-            ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016 \
+            ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016 \
             bash -c "cmake --preset armv8-a-release && cmake --build --preset armv8-a-release"
       - name: Test with Release Runtime
         run: |
@@ -231,7 +231,7 @@ jobs:
             --security-opt seccomp=unconfined \
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
-            ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016 \
+            ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016 \
             bash -c "PONY_DEBUG=1 ctest --preset armv8-a-release -L ci-core && PONY_DEBUG=1 ctest --preset armv8-a-release -L ci-weekly && ctest --preset armv8-a-release -R '^(stdlib|full-programs|frontend-programs|inherit-programs)$'"
       # cancelled() too: a job that hits its time limit ends cancelled, not
       # failed. Only a scheduled run alerts on a cancel, because whoever
@@ -267,7 +267,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Pull Docker image
-        run: docker pull ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder:20261016
+        run: docker pull ghcr.io/ponylang/ponyc-ci-alpine3.23-builder:20261016
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -280,15 +280,15 @@ jobs:
             -e GITHUB_ACTOR \
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
-            ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder:20261016 \
-            python3 .ci-scripts/libs-cache/resolve_libs_cache.py --branch-cache --image "ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder:20261016" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
+            ghcr.io/ponylang/ponyc-ci-alpine3.23-builder:20261016 \
+            python3 .ci-scripts/libs-cache/resolve_libs_cache.py --branch-cache --image "ghcr.io/ponylang/ponyc-ci-alpine3.23-builder:20261016" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
       - name: Build Release Runtime
         run: |
           docker run --rm \
             --user pony \
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
-            ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder:20261016 \
+            ghcr.io/ponylang/ponyc-ci-alpine3.23-builder:20261016 \
             bash -c "cmake --preset armv8-a-release && cmake --build --preset armv8-a-release"
       - name: Test with Release Runtime
         run: |
@@ -298,7 +298,7 @@ jobs:
             --security-opt seccomp=unconfined \
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
-            ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder:20261016 \
+            ghcr.io/ponylang/ponyc-ci-alpine3.23-builder:20261016 \
             bash -c "PONY_DEBUG=1 ctest --preset armv8-a-release -L ci-core && PONY_DEBUG=1 ctest --preset armv8-a-release -L ci-weekly && ctest --preset armv8-a-release -R '^(stdlib|full-programs|frontend-programs|inherit-programs)$'"
       # cancelled() too: a job that hits its time limit ends cancelled, not
       # failed. Only a scheduled run alerts on a cancel, because whoever
@@ -334,7 +334,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Pull Docker image
-        run: docker pull ghcr.io/ginamoslami/ponyc-ci-alpine3.24-builder:20261016
+        run: docker pull ghcr.io/ponylang/ponyc-ci-alpine3.24-builder:20261016
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -347,15 +347,15 @@ jobs:
             -e GITHUB_ACTOR \
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
-            ghcr.io/ginamoslami/ponyc-ci-alpine3.24-builder:20261016 \
-            python3 .ci-scripts/libs-cache/resolve_libs_cache.py --branch-cache --image "ghcr.io/ginamoslami/ponyc-ci-alpine3.24-builder:20261016" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
+            ghcr.io/ponylang/ponyc-ci-alpine3.24-builder:20261016 \
+            python3 .ci-scripts/libs-cache/resolve_libs_cache.py --branch-cache --image "ghcr.io/ponylang/ponyc-ci-alpine3.24-builder:20261016" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
       - name: Build Release Runtime
         run: |
           docker run --rm \
             --user pony \
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
-            ghcr.io/ginamoslami/ponyc-ci-alpine3.24-builder:20261016 \
+            ghcr.io/ponylang/ponyc-ci-alpine3.24-builder:20261016 \
             bash -c "cmake --preset armv8-a-release && cmake --build --preset armv8-a-release"
       - name: Test with Release Runtime
         run: |
@@ -365,7 +365,7 @@ jobs:
             --security-opt seccomp=unconfined \
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
-            ghcr.io/ginamoslami/ponyc-ci-alpine3.24-builder:20261016 \
+            ghcr.io/ponylang/ponyc-ci-alpine3.24-builder:20261016 \
             bash -c "PONY_DEBUG=1 ctest --preset armv8-a-release -L ci-core && PONY_DEBUG=1 ctest --preset armv8-a-release -L ci-weekly && ctest --preset armv8-a-release -R '^(stdlib|full-programs|frontend-programs|inherit-programs)$'"
       # cancelled() too: a job that hits its time limit ends cancelled, not
       # failed. Only a scheduled run alerts on a cancel, because whoever
@@ -392,7 +392,7 @@ jobs:
     runs-on: ubuntu-latest
     name: x86-64 Linux glibc
     container:
-      image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+      image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
       options: --user pony --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
     steps:
       - name: Checkout
@@ -402,7 +402,7 @@ jobs:
       - name: Build libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+          LIBS_IMAGE: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
           LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
         run: python3 .ci-scripts/libs-cache/resolve_libs_cache.py --branch-cache --image "$LIBS_IMAGE" --tag "$LIBS_TAG" -- cmake -DJOBS=4 -P lib/build-libs.cmake
       - name: Build Release Runtime

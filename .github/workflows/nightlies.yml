@@ -14,23 +14,23 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: ghcr.io/ginamoslami/ponyc-ci-x86-64-unknown-linux-ubuntu24.04-builder:20261016
+          - image: ghcr.io/ponylang/ponyc-ci-x86-64-unknown-linux-ubuntu24.04-builder:20261016
             name: x86-64-unknown-linux-ubuntu24.04
             triple-os: linux-ubuntu24.04
             triple-vendor: unknown
-          - image: ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder:20261016
+          - image: ghcr.io/ponylang/ponyc-ci-alpine3.23-builder:20261016
             name: x86-64-unknown-linux-alpine3.23
             triple-os: linux-alpine3.23
             triple-vendor: unknown
-          - image: ghcr.io/ginamoslami/ponyc-ci-alpine3.24-builder:20261016
+          - image: ghcr.io/ponylang/ponyc-ci-alpine3.24-builder:20261016
             name: x86-64-unknown-linux-alpine3.24
             triple-os: linux-alpine3.24
             triple-vendor: unknown
-          - image: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261207
+          - image: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261220
             name: x86-64-unknown-linux-debian13
             triple-os: linux-debian13
             triple-vendor: unknown
-          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
             name: x86-64-unknown-linux-ubuntu26.04
             triple-os: linux-ubuntu26.04
             triple-vendor: unknown
@@ -85,19 +85,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: ghcr.io/ginamoslami/ponyc-ci-alpine3.23-builder:20261016
+          - image: ghcr.io/ponylang/ponyc-ci-alpine3.23-builder:20261016
             name: arm64-unknown-linux-alpine3.23
             triple-os: linux-alpine3.23
-          - image: ghcr.io/ginamoslami/ponyc-ci-alpine3.24-builder:20261016
+          - image: ghcr.io/ponylang/ponyc-ci-alpine3.24-builder:20261016
             name: arm64-unknown-linux-alpine3.24
             triple-os: linux-alpine3.24
-          - image: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261207
+          - image: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261220
             name: arm64-unknown-linux-debian13
             triple-os: linux-debian13
-          - image: ghcr.io/ginamoslami/ponyc-ci-arm64-unknown-linux-ubuntu24.04-builder:20261016
+          - image: ghcr.io/ponylang/ponyc-ci-arm64-unknown-linux-ubuntu24.04-builder:20261016
             name: arm64-unknown-linux-ubuntu24.04
             triple-os: linux-ubuntu24.04
-          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
             name: arm64-unknown-linux-ubuntu26.04
             triple-os: linux-ubuntu26.04
 

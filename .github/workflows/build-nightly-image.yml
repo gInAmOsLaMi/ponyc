@@ -87,7 +87,7 @@ jobs:
     name: Test building standard library documentation
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/ginamoslami/ponyc-ci-stdlib-builder:nightly
+      image: ghcr.io/ponylang/ponyc-ci-stdlib-builder:nightly
     steps:
       - uses: actions/checkout@v6.0.2
       - name: Build

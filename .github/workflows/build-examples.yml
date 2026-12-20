@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Build examples with nightly ponyc
     container:
-      image: ghcr.io/ginamoslami/shared-docker-ci-standard-builder-with-libressl-4.3.3:nightly
+      image: ghcr.io/ponylang/shared-docker-ci-standard-builder-with-libressl-4.3.3:nightly
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Build benchmarks with nightly ponyc
     container:
-      image: ghcr.io/ginamoslami/shared-docker-ci-standard-builder-with-libressl-4.3.3:nightly
+      image: ghcr.io/ponylang/shared-docker-ci-standard-builder-with-libressl-4.3.3:nightly
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2

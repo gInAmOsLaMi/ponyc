@@ -2,7 +2,7 @@ name: Build Builder Image
 
 # Fork reuse (partner order 2026-12-20): upstream workflow, our account.
 # Choices narrowed to debian13-builder (Linux-only doctrine); the image
-# pushes to ghcr.io/ginamoslami/ via GHCR_ORG default in build-and-push.bash.
+# pushes to ghcr.io/ponylang/ via GHCR_ORG default in build-and-push.bash.
 
 on:
   workflow_dispatch:

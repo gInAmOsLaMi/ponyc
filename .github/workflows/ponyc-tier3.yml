@@ -585,7 +585,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - image: ghcr.io/ginamoslami/ponyc-ci-x86-64-unknown-linux-fedora45-builder:20261201
+          - image: ghcr.io/ponylang/ponyc-ci-x86-64-unknown-linux-fedora45-builder:20261201
             name: x86-64 Linux glibc rpm
 
     name: ${{ matrix.name }}
@@ -827,7 +827,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - image: ghcr.io/ginamoslami/ponyc-ci-cross-riscv64:20260913
+          - image: ghcr.io/ponylang/ponyc-ci-cross-riscv64:20260913
             name: riscv64 Linux glibc
 
     name: ${{ matrix.name }}

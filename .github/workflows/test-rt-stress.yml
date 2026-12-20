@@ -30,17 +30,16 @@ jobs:
   linux:
     name: Test rt-stress
     runs-on: ubuntu-latest
+    container:
+      # Fork conversion (Debian-13-only doctrine): our builder image ships
+      # lldb + python3, so the runner-level 'sudo apt-get install lldb' step
+      # is gone — containers have no sudo and don't need it.
+      image: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261220
+      options: --user pony --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
-      - name: Install lldb
-        # The stock runner ships no lldb. Installing it keeps the real-lldb
-        # integration test running in PR CI, where it guards behavior only a
-        # real lldb can: the inferior process-tree walk and the stop-on-SIGABRT
-        # capture.
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends lldb
+      # 'Install lldb' step removed: the debian13-builder image ships lldb.
       - name: Run test/rt-stress tests
         # Every `*_test.py` under test/rt-stress/ is self-contained (no pytest):
         # python3-runnable, exits non-zero on failure. New tests are picked up

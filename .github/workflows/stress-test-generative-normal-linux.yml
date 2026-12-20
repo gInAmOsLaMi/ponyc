@@ -25,7 +25,7 @@ jobs:
 
     name: x86-64-unknown-linux-ubuntu26.04 generative normal [debug]
     container:
-      image: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+      image: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261220
       # SYS_PTRACE + unconfined seccomp so lldb can ptrace the engine: the normal
       # mode runs each seed under lldb to capture a crash backtrace (a normal-mode
       # crash does not reproduce, so the in-the-moment stack is the only artifact).
@@ -39,7 +39,7 @@ jobs:
       - name: Restore prebuilt libs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIBS_IMAGE: ghcr.io/ponylang/ponyc-ci-ubuntu26.04-builder:20261016
+          LIBS_IMAGE: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261220
           LIBS_TAG: ${{ hashFiles('lib/*.*', 'lib/llvm/*.cmake', 'lib/llvm/*.json', 'lib/llvm/patches/*.diff') }}
           # Off main (a manual dispatch of a branch): build LLVM if it isn't cached,
           # and push what we build. On main (a scheduled run, or a dispatch left on
@@ -70,14 +70,15 @@ jobs:
           path: rt-stress-out/*.json
           if-no-files-found: ignore
       # cancelled() too: failure() is false when a job hits timeout-minutes.
-      - name: Send alert on failure or cancellation
-        if: ${{ (failure() || cancelled()) && github.event_name == 'schedule' }}
-        uses: zulip/github-actions-zulip/send-message@bd8ec52de371d139ae8313661b7d8318c19266aa
-        with:
-          api-key: ${{ secrets.ZULIP_SCHEDULED_JOB_FAILURE_API_KEY }}
-          email: ${{ secrets.ZULIP_SCHEDULED_JOB_FAILURE_EMAIL }}
-          organization-url: 'https://ponylang.zulipchat.com/'
-          to: notifications
-          type: stream
-          topic: ${{ github.repository }} scheduled job failure
+      # COMMENTED for the fork (no ponylang zulip access; partner order).
+      # - name: Send alert on failure or cancellation
+      # if: ${{ (failure() || cancelled()) && github.event_name == 'schedule' }}
+      # uses: zulip/github-actions-zulip/send-message@bd8ec52de371d139ae8313661b7d8318c19266aa
+      # with:
+      # api-key: ${{ secrets.ZULIP_SCHEDULED_JOB_FAILURE_API_KEY }}
+      # email: ${{ secrets.ZULIP_SCHEDULED_JOB_FAILURE_EMAIL }}
+      # organization-url: 'https://ponylang.zulipchat.com/'
+      # to: notifications
+      # type: stream
+      # topic: ${{ github.repository }} scheduled job failure
           content: ${{ github.server_url}}/${{ github.repository }}/actions/runs/${{ github.run_id }} failed.

@@ -1,6 +1,6 @@
 FROM debian:13
 
-LABEL org.opencontainers.image.source="https://github.com/ponylang/ponyc"
+LABEL org.opencontainers.image.source="https://github.com/gInAmOsLaMi/ponyc"
 
 # Keep annoying tzdata prompt from coming up
 # Thanks cmake!

@@ -45,13 +45,13 @@ RUN CLOUDSMITH_UPLOADER_VERSION="0.3.0" \
          exit 1; \
          ;; \
      esac \
-  && curl -fsSL --connect-timeout 30 --speed-limit 1024 --speed-time 60 \
-       --retry 5 --retry-delay 5 --retry-all-errors \
-       -o /tmp/cloudsmith-uploader.tar.gz \
-       "https://github.com/ponylang/cloudsmith-uploader/releases/download/${CLOUDSMITH_UPLOADER_VERSION}/cloudsmith-uploader-${UPLOADER_ARCH}-unknown-linux.tar.gz" \
-  && printf '%s  /tmp/cloudsmith-uploader.tar.gz\n' "${UPLOADER_SHA512}" | sha512sum -c - \
-  && tar -xzf /tmp/cloudsmith-uploader.tar.gz -C /usr/local --strip-components=1 \
-  && rm -f /tmp/cloudsmith-uploader.tar.gz
+  #&& curl -fsSL --connect-timeout 30 --speed-limit 1024 --speed-time 60 \
+  #     --retry 5 --retry-delay 5 --retry-all-errors \
+  #     -o /tmp/cloudsmith-uploader.tar.gz \
+  #     "https://github.com/ponylang/cloudsmith-uploader/releases/download/${CLOUDSMITH_UPLOADER_VERSION}/cloudsmith-uploader-${UPLOADER_ARCH}-unknown-linux.tar.gz" \
+  #&& printf '%s  /tmp/cloudsmith-uploader.tar.gz\n' "${UPLOADER_SHA512}" | sha512sum -c - \
+  #&& tar -xzf /tmp/cloudsmith-uploader.tar.gz -C /usr/local --strip-components=1 \
+  #&& rm -f /tmp/cloudsmith-uploader.tar.gz
 
 # needed for GitHub actions
 RUN git config --global --add safe.directory /__w/ponyc/ponyc

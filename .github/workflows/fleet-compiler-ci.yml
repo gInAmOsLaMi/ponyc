@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   ponyc-x86_64-linux-debian13:
-    runs-on: ubuntu-latest
+    runs-on: debian-latest
     name: ponyc build + ci-core tests (debian13)
     container:
       image: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261220

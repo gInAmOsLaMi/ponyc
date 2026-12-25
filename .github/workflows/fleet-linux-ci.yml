@@ -26,7 +26,7 @@ permissions:
 jobs:
   agent-server:
     name: pony-agent-server (Debian 13, nightly pinned)
-    runs-on: ubuntu-latest
+    runs-on: debian-13
     container:
       image: debian:13
     steps:

@@ -53,7 +53,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: ghcr.io/gInAmOsLaMi/ponyc-ci-ubuntu26.04-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-ubuntu26.04-builder:20261016
 
     name: ${{ matrix.image }}
     container:
@@ -79,9 +79,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: ghcr.io/gInAmOsLamI/ponyc-ci-x86-64-unknown-linux-ubuntu24.04-builder:20261016
-          - image: ghcr.io/gInAmOsLamI/ponyc-ci-alpine3.24-builder:20261016
-          - image: ghcr.io/gInAmOsLamI/ponyc-ci-alpine3.23-builder:20261016
+          - image: ghcr.io/ginamoslami/ponyc-ci-x86-64-unknown-linux-ubuntu24.04-builder:20261016
           - image: ghcr.io/ginamoslami/ponyc-ci-debian13-builder:20261220
 
     name: ${{ matrix.image }}

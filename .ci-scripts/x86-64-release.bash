@@ -6,11 +6,11 @@ set -e
 # We validate all that need to be set in case, in an absolute emergency,
 # we need to run this by hand. Otherwise the CI environment should
 # provide all of these if properly configured
-if [[ -z "${CLOUDSMITH_API_KEY}" ]]; then
-  echo -e "\e[31mCloudsmith API key needs to be set in CLOUDSMITH_API_KEY."
-  echo -e "Exiting.\e[0m"
-  exit 1
-fi
+#if [[ -z "${CLOUDSMITH_API_KEY}" ]]; then
+#  echo -e "\e[31mCloudsmith API key needs to be set in CLOUDSMITH_API_KEY."
+#  echo -e "Exiting.\e[0m"
+#  exit 1
+#fi
 
 if [[ -z "${TRIPLE_VENDOR}" ]]; then
   echo -e "\e[31mVendor needs to be set in TRIPLE_VENDOR."
@@ -72,10 +72,10 @@ tar -cvzf "${ASSET_FILE}" -- *
 popd || exit 1
 
 # Ship it off to cloudsmith
-echo "Uploading package to cloudsmith..."
-cloudsmith-uploader --version "${CLOUDSMITH_VERSION}" \
-  --api-key "${CLOUDSMITH_API_KEY}" --summary "${ASSET_SUMMARY}" \
-  --description "${ASSET_DESCRIPTION}" "${ASSET_PATH}" "${ASSET_FILE}"
+#echo "Uploading package to cloudsmith..."
+#cloudsmith-uploader --version "${CLOUDSMITH_VERSION}" \
+#  --api-key "${CLOUDSMITH_API_KEY}" --summary "${ASSET_SUMMARY}" \
+#  --description "${ASSET_DESCRIPTION}" "${ASSET_PATH}" "${ASSET_FILE}"
 
 # Attach the archive and its SHA-512 sibling to the GitHub Release
 echo "Uploading package to GitHub Release..."

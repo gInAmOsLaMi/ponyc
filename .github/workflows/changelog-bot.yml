@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   changelog-bot:
-    runs-on: ubuntu-latest
+    runs-on: debian-latest
     name: Update CHANGELOG.md
     steps:
       - name: Update Changelog
